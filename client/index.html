@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatchFinder — Find your squad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">M</span> MatchFinder</a>
+    <nav><a class="active" href="#matches">Find matches</a><a href="#create">Create match</a></nav>
+    <span class="status"><i></i> Community matchmaking</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PLAY TOGETHER. WIN TOGETHER.</p>
+        <h1>Find your next<br><span>teammates.</span></h1>
+        <p class="hero-copy">Discover gaming sessions, build your squad and get into the game.</p>
+        <a class="primary-btn" href="#matches">Explore matches <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Gaming squad illustration">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="game-card"><span class="game-label">FEATURED GAME</span><div class="crosshair">✣</div><strong>CS2</strong><small>TACTICAL • COMPETITIVE</small></div>
+        <div class="float-tag">＋ Find your squad</div>
+      </div>
+    </section>
+
+    <section id="matches" class="section">
+      <div class="section-heading"><div><p class="eyebrow">COMMUNITY LOBBIES</p><h2>Open matches</h2></div><span id="match-count" class="count">Loading…</span></div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search game or match title…" aria-label="Search matches">
+        <select id="game-filter" aria-label="Filter by game"><option value="">All games</option><option>CS2</option><option>Valorant</option><option>Dota 2</option></select>
+        <button id="refresh-btn" class="secondary-btn">Refresh ↻</button>
+      </div>
+      <div id="message" class="message" role="status"></div>
+      <div id="matches-grid" class="matches-grid"></div>
+    </section>
+
+    <section id="create" class="section create-section">
+      <div class="section-heading"><div><p class="eyebrow">HOST A LOBBY</p><h2>Create a match</h2></div></div>
+      <form id="match-form" class="form-card">
+        <label>Match title<input name="title" required minlength="3" maxlength="60" placeholder="e.g. Premier grind — need 2"></label>
+        <div class="form-row">
+          <label>Game<select name="game" required><option value="CS2">CS2</option><option value="Valorant">Valorant</option><option value="Dota 2">Dota 2</option></select></label>
+          <label>Players needed<input name="playersNeeded" type="number" min="1" max="10" value="2" required></label>
+        </div>
+        <label>Skill level<select name="skillLevel"><option>Any</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        <label>Contact / lobby info<input name="contact" required maxlength="80" placeholder="Discord username or lobby details"></label>
+        <button class="primary-btn" type="submit">Publish match <span>＋</span></button>
+        <p class="form-note">This MVP stores matches in the server's in-memory array.</p>
+      </form>
+    </section>
+  </main>
+  <footer>© 2026 MatchFinder <span>Built for gamers, by gamers.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
