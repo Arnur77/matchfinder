@@ -1,11 +1,11 @@
 import { Router } from 'express';
 
 import {
-    getAllMatches,
-    getMatchById,
-    createMatch,
-    updateMatch,
-    deleteMatch
+    getAllMatchesController,
+    getMatchByIdController,
+    createMatchController,
+    updateMatchController,
+    deleteMatchController
 } from '../controllers/matchController.js';
 
 import validateId from '../middleware/validateId.js';
@@ -13,18 +13,18 @@ import validateId from '../middleware/validateId.js';
 const router = Router();
 
 // GET all matches
-router.get('/', getAllMatches);
+router.get('/', getAllMatchesController);
 
-// GET one match
-router.get('/:id', validateId, getMatchById);
+// GET match by ID
+router.get('/:id', validateId, getMatchByIdController);
 
-// CREATE match
-router.post('/', createMatch);
+// POST create match
+router.post('/', createMatchController);
 
-// UPDATE match
-router.put('/:id', validateId, updateMatch);
+// PUT update match
+router.put('/:id', validateId, updateMatchController);
 
 // DELETE match
-router.delete('/:id', validateId, deleteMatch);
+router.delete('/:id', validateId, deleteMatchController);
 
 export default router;
